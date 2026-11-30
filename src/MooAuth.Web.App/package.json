@@ -13,9 +13,9 @@
     "update-moo": "npm install @andrewmclachlan/moo-app@latest @andrewmclachlan/moo-ds@latest @andrewmclachlan/moo-icons@latest"
   },
   "dependencies": {
-    "@andrewmclachlan/moo-app": "^6.0.3",
-    "@andrewmclachlan/moo-ds": "^6.0.3",
-    "@andrewmclachlan/moo-icons": "^6.0.3",
+    "@andrewmclachlan/moo-app": "^6.0.11",
+    "@andrewmclachlan/moo-ds": "^6.0.11",
+    "@andrewmclachlan/moo-icons": "^6.0.11",
     "@tanstack/react-router": "^1.170.28",
     "react": "^19.3.1",
     "react-bootstrap": "^2.10.10",

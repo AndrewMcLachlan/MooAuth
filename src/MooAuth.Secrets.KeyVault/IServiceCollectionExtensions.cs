@@ -19,7 +19,7 @@ public static class IServiceCollectionExtensions
             ExcludeManagedIdentityCredential = true,
             ExcludeWorkloadIdentityCredential = true
         }) :
-        new ManagedIdentityCredential();
+        new ManagedIdentityCredential(new ManagedIdentityCredentialOptions());
 
         services.AddSingleton<ISecretManager, KeyVaultSecretManager>();
         services.AddAzureClients(builder =>

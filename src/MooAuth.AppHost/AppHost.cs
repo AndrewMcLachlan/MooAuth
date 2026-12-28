@@ -25,8 +25,8 @@ if (sqlConfig.Enabled)
 
     mooAuthDb = sql.AddDatabase("MooAuth");
 
-    //builder.AddSqlProject<Projects.Asm_MooAuth_Database>("mooauth-database-project")
-    //.WithReference(mooAuthDb);
+    builder.AddSqlProject("mooauth-database-project", "../MooAuth.Database/MooAuth.Database.sqlproj")
+        .WithReference(mooAuthDb);
 }
 else
 {
@@ -34,11 +34,14 @@ else
 
     mooAuthDb = builder.AddConnectionString("MooAuth");
 
-    //builder.AddSqlProject<Projects.Asm_MooAuth_Database>("mooauth-database-project")
-    //.WithReference(mooAuthDb);
+    builder.AddSqlProject("mooauth-database-project", "../MooAuth.Database/MooAuth.Database.sqlproj")
+        .WithReference(mooAuthDb);
 }
 
-var api = builder.AddProject<Projects.MooAuth_Api>("mooauth-api", "API Only")
+var api = builder.AddDotnetProject("mooauth-api", "../MooAuth.Api", options =>
+{
+    options.LaunchProfileName = "API Only";
+})
     .WithReference(mooAuthDb)
     .WithHttpHealthCheck("/healthz");
 
@@ -47,12 +50,10 @@ if (sqlConfig.Enabled)
     api.WaitFor(mooAuthDb);
 }
 
-builder.AddJavaScriptApp("mooauth-app", "../Asm.MooAuth.Web.App", "start")
+builder.AddJavaScriptApp("mooauth-app", "../MooAuth.Web.App", "start")
     .WithReference(api)
     .WaitFor(api)
-    .WithHttpsEndpoint(port: 3006, isProxied: false);
-
-builder.Build().Run();
-
+    .WithHttpsEndpoint(port: 3006, isProxied: false)
+    .WithEndpoint("https", e => e.TargetHost = "mooauth.dev.localhost");
 
 builder.Build().Run();

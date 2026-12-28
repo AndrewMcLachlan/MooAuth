@@ -1,5 +1,5 @@
 <Project>
-  <PropertyGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
     <TargetFramework>net11.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Authors>Andrew McLachlan</Authors>
@@ -14,6 +14,11 @@
     <Nullable>enable</Nullable>
     <RepositoryType>git</RepositoryType>
     <RepositoryUrl>https://github.com/AndrewMcLachlan/MooAuth</RepositoryUrl>
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
+    <NoWarn>$(NoWarn);CS1873</NoWarn>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <RootNamespace>Asm.$(MSBuildProjectName)</RootNamespace>
     <AssemblyName>Asm.$(MSBuildProjectName)</AssemblyName>
   </PropertyGroup>
